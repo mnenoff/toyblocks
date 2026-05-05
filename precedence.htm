@@ -1,0 +1,347 @@
+<!-- gemini-3.1-pro-preview five-prompter
+
+it's interesting that dogs only warn bark when a noise comes from outside [and/or?] is new and unfamiliar - explain
+
+no but like how it triangulates, how it know where it came from
+
+if i was extremely smart and exquisitely inquisitive what would my next question be
+
+none, imagine i was hedy lamar but born in 1998
+
+ok nice, do a full .htm doing fuckin precedence shit to my ears when i press and turn various buttons and knobs -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precedence Effect // Auditory Exploit</title>
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --neon-green: #00ff66;
+            --neon-purple: #b026ff;
+            --text-main: #e0e0e0;
+            --panel-bg: #111116;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #dashboard {
+            background: var(--panel-bg);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.05);
+        }
+
+        h1 {
+            color: var(--neon-green);
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            margin-top: 0;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+        }
+
+        .warning {
+            color: var(--neon-purple);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--neon-purple);
+            padding-left: 10px;
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #1a1a24;
+            border-radius: 5px;
+            border: 1px solid #2a2a36;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: #8a8a9c;
+            text-transform: uppercase;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            background: transparent;
+            margin: 10px 0;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            height: 20px;
+            width: 12px;
+            border-radius: 2px;
+            background: var(--neon-green);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* Purple thumb for volume controls */
+        .vol-slider::-webkit-slider-thumb {
+            background: var(--neon-purple) !important;
+            box-shadow: 0 0 10px var(--neon-purple) !important;
+        }
+
+        .readout {
+            float: right;
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        .brain-status {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: var(--neon-green);
+            color: var(--bg);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        button.active {
+            background: var(--neon-green);
+            color: var(--bg);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="dashboard">
+    <h1>Hedy.Lamarr // Precedence Hack</h1>
+    <div class="warning">
+        CRITICAL: MUST WEAR HEADPHONES.<br>
+        Laptop speakers will cause multipath interference and ruin the exploit.
+    </div>
+
+    <button id="toggleBtn">INITIALIZE AUDIO CORTEX INJECTION</button>
+
+    <div style="margin-top: 25px;">
+        <div class="control-group">
+            <label>
+                Haas Effect Offset (Micro-Delay)
+                <span class="readout" id="delayReadout">0 ms</span>
+            </label>
+            <input type="range" id="haasSlider" min="-40" max="40" step="1" value="0">
+            <div class="brain-status" id="brainStatus">Brain Perception: DEAD CENTER</div>
+        </div>
+
+        <div class="control-group">
+            <label>
+                Left Ear Signal Gain 
+                <span class="readout" id="leftReadout">100%</span>
+            </label>
+            <input type="range" class="vol-slider" id="leftVol" min="0" max="1" step="0.01" value="1">
+            
+            <label style="margin-top: 15px;">
+                Right Ear Signal Gain 
+                <span class="readout" id="rightReadout">100%</span>
+            </label>
+            <input type="range" class="vol-slider" id="rightVol" min="0" max="1" step="0.01" value="1">
+        </div>
+    </div>
+
+    <div class="footer">
+        PRO TIP: Move the Haas slider so the sound feels like it's coming from the left. Then look at the right volume slider. It's still at 100%. Your brain is actively deleting the right ear's audio to "solve" for the room.
+    </div>
+</div>
+
+<script>
+    // --- AUDIO ENGINE --- //
+    let audioCtx;
+    let leftDelay, rightDelay;
+    let leftGain, rightGain;
+    let isPlaying = false;
+    let nextClickTime = 0.0;
+    let timerID;
+
+    // UI Elements
+    const toggleBtn = document.getElementById('toggleBtn');
+    const haasSlider = document.getElementById('haasSlider');
+    const leftVol = document.getElementById('leftVol');
+    const rightVol = document.getElementById('rightVol');
+    const delayReadout = document.getElementById('delayReadout');
+    const leftReadout = document.getElementById('leftReadout');
+    const rightReadout = document.getElementById('rightReadout');
+    const brainStatus = document.getElementById('brainStatus');
+
+    function initAudio() {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Create precision delay nodes for each ear
+        leftDelay = audioCtx.createDelay(1.0);
+        rightDelay = audioCtx.createDelay(1.0);
+        leftDelay.delayTime.value = 0;
+        rightDelay.delayTime.value = 0;
+        
+        // Create gain nodes to prove the sound is still playing in both ears
+        leftGain = audioCtx.createGain();
+        rightGain = audioCtx.createGain();
+        
+        // We use a ChannelMerger to hard-pan the separate delay lines directly into your ears
+        const merger = audioCtx.createChannelMerger(2);
+        
+        leftDelay.connect(leftGain).connect(merger, 0, 0); // Route to Left Channel (0)
+        rightDelay.connect(rightGain).connect(merger, 0, 1); // Route to Right Channel (1)
+        
+        merger.connect(audioCtx.destination);
+    }
+
+    function createTransient(time) {
+        // Generating a sharp, synthesized "tick" 
+        // This is necessary because the brain needs sudden, sharp transients to calculate time differences.
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        
+        osc.connect(env);
+        // Feed the single mono tick into BOTH delay nodes identically
+        env.connect(leftDelay);
+        env.connect(rightDelay);
+        
+        // Make it sound like a sharp electronic click (quick frequency drop)
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1200, time);
+        osc.frequency.exponentialRampToValueAtTime(100, time + 0.03);
+        
+        // Tight volume envelope so it snaps
+        env.gain.setValueAtTime(1, time);
+        env.gain.exponentialRampToValueAtTime(0.001, time + 0.03);
+        
+        osc.start(time);
+        osc.stop(time + 0.04);
+    }
+
+    function scheduleAudio() {
+        // Lookahead scheduler for rock-solid timing
+        while (nextClickTime < audioCtx.currentTime + 0.1) {
+            createTransient(nextClickTime);
+            nextClickTime += 0.2; // 5 ticks per second
+        }
+        timerID = setTimeout(scheduleAudio, 25);
+    }
+
+    // --- INTERFACE LOGIC --- //
+
+    toggleBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+            if (!audioCtx) initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            isPlaying = true;
+            toggleBtn.textContent = 'SYSTEM ACTIVE [CLICK TO KILL]';
+            toggleBtn.classList.add('active');
+            nextClickTime = audioCtx.currentTime + 0.05;
+            scheduleAudio();
+        } else {
+            isPlaying = false;
+            toggleBtn.textContent = 'INITIALIZE AUDIO CORTEX INJECTION';
+            toggleBtn.classList.remove('active');
+            clearTimeout(timerID);
+        }
+    });
+
+    haasSlider.addEventListener('input', (e) => {
+        if (!audioCtx) return;
+        
+        const delayMs = parseInt(e.target.value);
+        delayReadout.textContent = `${delayMs} ms`;
+
+        // The physics magic:
+        if (delayMs < 0) {
+            // Negative slider value = Left leads, Right is delayed
+            leftDelay.delayTime.value = 0;
+            rightDelay.delayTime.value = Math.abs(delayMs) / 1000;
+        } else {
+            // Positive slider value = Right leads, Left is delayed
+            rightDelay.delayTime.value = 0;
+            leftDelay.delayTime.value = delayMs / 1000;
+        }
+
+        // Update brain status text based on psychoacoustic thresholds
+        const absDelay = Math.abs(delayMs);
+        let direction = delayMs < 0 ? "HARD LEFT" : "HARD RIGHT";
+        if (delayMs === 0) direction = "DEAD CENTER";
+
+        if (delayMs === 0) {
+            brainStatus.textContent = "Brain Perception: PERFECT CENTER. Both wavefronts hit simultaneously.";
+            brainStatus.style.color = "#aaa";
+        } else if (absDelay > 0 && absDelay <= 30) {
+            brainStatus.textContent = `Brain Perception: ${direction}. The trailing ear's signal is being deleted to prevent multipath echo.`;
+            brainStatus.style.color = "var(--neon-green)";
+        } else {
+            brainStatus.textContent = `Brain Perception: ECHO SEPARATION. Biological buffer overflow. Brain hears two distinct clicks.`;
+            brainStatus.style.color = "var(--neon-purple)";
+        }
+    });
+
+    leftVol.addEventListener('input', (e) => {
+        if(leftGain) leftGain.gain.value = e.target.value;
+        leftReadout.textContent = `${Math.round(e.target.value * 100)}%`;
+    });
+
+    rightVol.addEventListener('input', (e) => {
+        if(rightGain) rightGain.gain.value = e.target.value;
+        rightReadout.textContent = `${Math.round(e.target.value * 100)}%`;
+    });
+
+</script>
+</body>
+</html>
